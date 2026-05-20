@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>PROMPT&PLAY AUTO GEN BASIC V.5.2</title>
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+
+<div id="login-overlay">
+    <div class="login-box">
+        <h2>🔐 ยืนยันสิทธิ์</h2>
+        <p>กรุณากรอก License Key เพื่อใช้งาน</p>
+        
+        <div id="login-status"></div>
+        
+        <input type="text" id="license-key" placeholder="XXXXXX-XXXX-XXXX">
+        <button id="btn-login">เข้าสู่ระบบ</button>
+        
+        <div class="device-ref">
+            Device ID: <span id="device-id-display">...</span>
+        </div>
+    </div>
+</div>
+
+
+
+<header class="app-header">
+    <div class="brand-box">
+      <div class="brand-logo">P</div>
+      <div class="brand-info">
+        <h1>PROMPT&PLAY AUTO BASIC</h1>
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="brand-version">V.5.2</span> 
+            <div id="header-expire-badge" class="expire-badge" style="display: none;">
+                <span id="header-expire-text">กำลังตรวจสอบ...</span>
+            </div>
+        </div>
+      </div>
+    </div>
+    <button id="btn-settings" class="btn-icon">⚙️</button>
+  </header>
+
+  <nav class="nav-segment">
+    <button class="segment-btn active" data-tab="banana">✨ Images</button>
+    <button class="segment-btn" data-tab="video">🎬 Video</button>
+  </nav>
+
+  <main class="app-body">
+    
+    <div class="tab-pane active" id="tab-content-banana">
+      
+      <div class="section-title">1. Assets Upload</div>
+      
+      <div class="upload-bar" id="banana-upload-zone">
+        <div class="upload-left">
+          <div class="icon-box">📦</div>
+          <div class="upload-text">อัพโหลดรูปสินค้า</div>
+        </div>
+        <span id="banana-image-count" class="badge-count">0</span>
+        <button id="banana-clear-images" class="hidden"></button>
+      </div>
+      <input type="file" id="banana-file-input" multiple accept="image/*" hidden>
+      
+      <div class="preview-strip" id="banana-preview-container"></div>
+
+      <div class="upload-bar" id="model-upload-zone" style="background:transparent; border-style:dashed;">
+        <div class="upload-left">
+          <div class="icon-box" style="background:#222;">👤</div>
+          <div class="upload-text" style="color:#aaa;">เพิ่มรูปนางแบบ (Ref)</div>
+        </div>
+        <span id="model-image-count" class="badge-count" style="background:#444; display:none;">0</span>
+        <button id="model-clear-images" class="hidden"></button>
+      </div>
+      <input type="file" id="model-file-input" accept="image/*" hidden>
+      <div class="preview-strip" id="model-preview-container"></div>
+
+      <div class="section-title">2. Configuration</div>
+      
+    <div class="input-group">
+        <div class="input-row"><label>ชื่อสินค้า / Keyword</label></div>
+        <input type="text" id="banana-product-name" placeholder="ระบุชื่อสินค้า (เช่น เซรั่ม, กาแฟ, เสื้อยืด)...">
+      </div>
+
+    
+<div class="input-group">
+          <div class="input-row">
+            <label>สไตล์ภาพ</label>
+            <label class="toggle-pill">
+              <input type="checkbox" id="banana-random-style-checkbox">
+              <span>🎲 สุ่มสไตล์</span>
+            </label>
+          </div>
+          <input type="hidden" id="banana-style-select" value="ultimate_promo">
+          <div class="style-grid" id="banana-style-group" style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <button class="config-option active" data-type="banana-style" data-value="ultimate_promo">🔥 โปรโมทขั้นสุด</button>
+              <button class="config-option" data-type="banana-style" data-value="premium">💎 ภาพสตูดิโอ</button>
+              <button class="config-option" data-type="banana-style" data-value="ugc_text">📸 UGC: รีวิว</button>
+              <button class="config-option" data-type="banana-style" data-value="ugc_clean">✨ UGC: คลีน</button>
+              <button class="config-option" data-type="banana-style" data-value="live">🔴 บรรยากาศไลฟ์</button>
+              <button class="config-option" data-type="banana-style" data-value="model">💃 นางแบบคู่สินค้า</button>
+              <button class="config-option" data-type="banana-style" data-value="caricature">🤪 ล้อเลียนหัวโต</button>
+              <button class="config-option" data-type="banana-style" data-value="miniature">🏙️ เมืองจิ๋ว</button>
+         <button class="config-option" data-type="banana-style" data-value="wearing">👕 สวมใส่/ใช้งาน</button>
+              <button class="config-option" data-type="banana-style" data-value="product_only">📦 สินค้า+ฉาก</button>
+
+		 </div>
+      </div>
+
+  <div class="input-group">
+          <div class="input-row">
+            <label>ฉากหลัง</label>
+          </div>
+          <input type="hidden" id="banana-bg-select" value="ai_match">
+          <div class="style-grid" id="banana-bg-group" style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+             <button class="config-option active" data-type="banana-bg" data-value="ai_match">🤖 AI เลือกให้</button>
+             <button class="config-option" data-type="banana-bg" data-value="studio">📸 สตูดิโอ</button>
+             <button class="config-option" data-type="banana-bg" data-value="living_room">🛋️ นั่งเล่น</button>
+             <button class="config-option" data-type="banana-bg" data-value="bedroom">🛏️ นอน</button>
+             <button class="config-option" data-type="banana-bg" data-value="cafe">☕ คาเฟ่</button>
+             <button class="config-option" data-type="banana-bg" data-value="outdoor">🌳 กลางแจ้ง</button>
+          </div>
+      </div>
+
+    <div class="grid-2">
+        <div class="input-group">
+          <div class="input-row"><label>รอบการสร้าง</label></div>
+          <select id="banana-round-count">
+            <option value="1" selected>1 รอบ</option>
+            <option value="3">3 รอบ</option>
+            <option value="5">5 รอบ</option>
+            <option value="10">10 รอบ</option>
+            <option value="custom">Custom</option>
+          </select>
+          <input type="number" id="banana-custom-round-input" class="hidden" style="margin-top:5px;">
+        </div>
+
+        <div class="input-group" style="justify-content: center;">
+		<div class="input-row"><label>การบันทึกภาพ</label></div>
+            <div style="display: flex; align-items: center; gap: 10px; background: #2a2a2a; padding: 8px 12px; border-radius: 8px; width: 100%;">
+                <label class="switch" style="transform: scale(0.8);">
+                    <input type="checkbox" id="banana-auto-download-checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+                <div style="display: flex; flex-direction: column;">
+                    <span style="font-size: 12px; font-weight: 500; color: #fff;">บันทึกรูป</span>
+                </div>
+            </div>
+			
+            <input type="hidden" id="banana-download-count" value="4">
+        </div>
+      </div> 
+     
+<span style="font-size: 10px; color: #888;"><center>**หากเลือกโหลดอัตโนมัติโปรแกรมจะทำงานช้าลง</center></span>
+    
+
+      <div style="margin-top:15px; display:flex; justify-content:space-between; align-items:center;">
+         <span style="font-size:12px; color:#555; font-weight:bold;">LOGS การทำงาน</span>
+         <button id="banana-log-clear" style="background:none; border:none; color:#555; cursor:pointer;">Clear</button>
+      </div>
+      
+      <div class="log-box" id="banana-log-container" style="width: 100%; box-sizing: border-box;"></div>
+
+      <div class="action-bar" style="flex-direction: column; gap: 5px; margin-top: 15px;">
+        <div id="banana-status-text" style="font-size: 11px; color: #4ade80; text-align: center; height: 16px;">Ready</div>
+        
+        <div style="display: flex; gap: 8px; width: 100%;">
+            <button id="banana-btn-automation" class="btn-primary" style="flex: 2;">START GENERATE</button>
+            <button id="banana-btn-stop" class="btn-stop" style="flex: 1;">⛔ STOP</button>
+        </div>
+      </div>
+
+    </div> <div class="tab-pane" id="tab-content-video">
+      
+      <div class="section-title">1. Video Assets</div>
+      
+      <div class="upload-bar" id="video-upload-zone" style="border-color:#333;">
+        <div class="upload-left">
+          <div class="icon-box" style="color:#f43f5e;">🎬</div>
+          <div class="upload-text">Source Images</div>
+        </div>
+        <span id="video-image-count" class="badge-count">0</span>
+        <button id="video-clear-images" class="hidden"></button>
+      </div>
+      <input type="file" id="video-file-input" multiple accept="image/*" hidden>
+
+      <div class="preview-strip" id="video-preview-container"></div>
+
+     <div class="section-title">2. Configuration</div>
+      
+      <div class="input-group">
+        <div class="input-row"><label>ชื่อสินค้า / Keyword</label></div>
+        <input type="text" id="video-product-name" placeholder="ระบุชื่อสินค้า (เช่น กาแฟลดน้ำหนัก, ครีมหน้าใส)...">
+      </div>
+
+  <div class="input-group">
+          <div class="input-row">
+            <label>สไตล์วิดีโอ</label>
+            <label class="toggle-pill">
+              <input type="checkbox" id="video-random-style-checkbox">
+              <span>🎲 สุ่มสไตล์</span>
+            </label>
+          </div>
+          <input type="hidden" id="video-style-select" value="ugc">
+          <div class="style-grid" id="video-style-group" style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <button class="config-option active" data-type="video-style" data-value="ugc">🤳 UGC: รีวิว</button>
+            <button class="config-option" data-type="video-style" data-value="sales">📣 โปรโมทขาย</button>
+            <button class="config-option" data-type="video-style" data-value="problem">💡 ทางแก้ปัญหา</button>
+            <button class="config-option" data-type="video-style" data-value="funny">🤣 รีวิวตบมุข</button>
+            <button class="config-option" data-type="video-style" data-value="friend">👫 เพื่อนแนะนำ</button>
+            <button class="config-option" data-type="video-style" data-value="miniature_vdo">🏙️ พากย์เมืองจิ๋ว</button>
+			<button class="config-option" data-type="video-style" data-value="closing_fomo">🔥 ปิดการขาย(FOMO)</button>
+            <button class="config-option" data-type="video-style" data-value="closing_guarantee">💎 ปิดการขาย(รับประกัน)</button>
+			<button class="config-option" data-type="video-style" data-value="product_movement">📦 สินค้า+(ไร้เสียง)</button>
+            <button class="config-option" data-type="video-style" data-value="product_voiceover">🎙️ สินค้า+พากย์เสียง</button>
+          </div>
+      </div>
+<div class="input-group">
+          <div class="input-row">
+            <label>เสียง/สำเนียง</label>
+            <label class="toggle-pill">
+              <input type="checkbox" id="video-random-voice-checkbox">
+              <span>🎲 สุ่มเสียง</span>
+            </label>
+          </div>
+          <input type="hidden" id="video-voice-style-select" value="central">
+          <div class="style-grid" id="video-voice-group" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+            <button class="config-option active" data-type="video-voice" data-value="central">🔊 ภาคกลาง</button>
+            <button class="config-option" data-type="video-voice" data-value="isan">🌶️ อีสาน</button>
+            <button class="config-option" data-type="video-voice" data-value="northern">🌸 เหนือ</button>
+          </div>
+      </div>
+
+      <div class="grid-2" style="align-items: start;">
+        
+        <div class="input-group">
+          <div class="input-row"><label>จำนวนรอบ (Rounds)</label></div>
+          <select id="video-round-count" style="height: 40px;">
+            <option value="1">1 รอบ</option>
+            <option value="5">5 รอบ</option>
+            <option value="10">10 รอบ</option>
+            <option value="custom">Custom</option>
+          </select>
+          <input type="number" id="video-custom-round-input" class="hidden" style="margin-top:5px;">
+        </div>
+
+        <div class="input-group">
+            <div class="input-row"><label>การบันทึกวิดีโอ</label></div>
+            <div style="display: flex; align-items: center; gap: 8px; background: #2a2a2a; padding: 0 10px; border-radius: 4px; border: 1px solid #444; height: 40px; box-sizing: border-box; width: 100%;">
+                <label class="switch" style="transform: scale(0.7); margin: 0;">
+                    <input type="checkbox" id="video-auto-download-checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+                <div style="display: flex; flex-direction: column; justify-content: center;">
+                    <span style="font-size: 11px; font-weight: 500; color: #fff; line-height: 1.1;">โหลดอัตโนมัติ</span>
+                  
+                </div>
+            </div>
+            <input type="hidden" id="video-download-count-auto" value="1">
+        </div>
+      </div>
+
+      <span style="font-size: 9px; color: #888; line-height: 1;"><center>**หากเลือกโหลดอัตโนมัติโปรแกรมจะทำงานช้าลง</center></span>
+
+      <div style="margin-top:15px; display:flex; justify-content:space-between; align-items:center;">
+         <span style="font-size:12px; color:#555; font-weight:bold;">LOGS การทำงาน</span>
+         <button id="video-log-clear" style="background:none; border:none; color:#555; cursor:pointer;">Clear</button>
+      </div>
+      <div class="log-box" id="video-log-container"></div>
+
+   <div class="action-bar" style="flex-direction: column; gap: 5px;">
+        <div id="video-status-text" style="font-size: 11px; color: #4ade80; text-align: center; height: 16px;">Ready</div>
+        
+        <div style="display: flex; gap: 8px; width: 100%;">
+            <button id="video-btn-automation" class="btn-primary btn-video" style="flex: 2; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <span>✨</span> <span>เริ่มสร้างอัตโนมัติ</span>
+            </button>
+            
+            <button id="video-btn-stop" class="btn-stop" style="display: none; flex: 1; align-items: center; justify-content: center;">
+                ⛔ STOP
+            </button>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <div id="settings-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+         <h3>Settings</h3>
+         <button id="close-settings" style="background:none; border:none; color:#888; cursor:pointer; font-size:20px;">×</button>
+      </div>
+	  
+	  
+      <div class="input-group">
+        <div class="input-row"><label>Gemini API Key</label></div>
+        <input type="password" id="gemini-api-key" placeholder="วาง API Key ที่นี่...">
+      </div>
+      <div class="input-group">
+        <div class="input-row"><label>Aspect Ratio</label></div>
+        <select id="veo3-aspect-ratio">
+          <option value="9:16">9:16 (TikTok/Reels/Shorts)</option>
+          <option value="16:9">16:9 (Youtube Landscape)</option>
+        </select>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:20px;">
+        <button id="btn-cancel-settings" style="background:none; border:1px solid #444; color:#ccc; padding:6px 12px; border-radius:6px; cursor:pointer;">Cancel</button>
+        <button id="btn-save-settings" style="background:#fff; color:#000; border:none; padding:6px 16px; border-radius:6px; font-weight:bold; cursor:pointer;">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="quota-modal" class="modal-overlay">
+    <div class="modal-content" style="border-color:#ef4444; text-align:center;">
+       <h3 style="color:#ef4444; margin-bottom:10px;">Quota Exceeded 🚫</h3>
+       <p style="color:#ccc;">API Key ของคุณหมดโควต้าแล้ว</p>
+       <button id="btn-close-quota-modal" style="background:#333; color:#fff; border:none; padding:8px 16px; border-radius:6px; margin-top:15px; cursor:pointer;">Close</button>
+    </div>
+  </div>
+<script src="auth.js"></script>
+  <script src="config.js"></script>
+  <script src="sidebar.js"></script>
+</body>
+</html>

@@ -1,0 +1,641 @@
+/* =========================================
+   THEME: CYBER V3.5 (FINAL FIXED)
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-app: #0f0f12;
+  --bg-card: #1c1c1f;
+  --bg-input: #27272a;
+  --border: #3f3f46;
+  
+  --primary: #6366f1;   /* Indigo */
+  --accent: #a855f7;    /* Purple */
+  --video: #f43f5e;     /* Rose */
+  
+  --text-main: #f4f4f5;
+  --text-dim: #a1a1aa;
+  
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; outline: none; }
+body {
+  margin: 0; padding: 0;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: 'Sarabun', 'Inter', sans-serif;
+  font-size: 14px; /* 🟢 ขยายตัวหนังสือให้อ่านง่ายขึ้น */
+  overflow-x: hidden;
+}
+
+/* =========================================
+   HEADER (BIG & BOLD VERSION)
+   ========================================= */
+.app-header {
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+  padding: 20px 16px; /* เพิ่มพื้นที่แนวตั้ง */
+  background: linear-gradient(180deg, #1e1e24 0%, #0f0f12 100%);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.6);
+}
+
+.brand-box { 
+  display: flex; 
+  align-items: center; 
+  gap: 14px; /* ห่างกันมากขึ้น */
+}
+
+.brand-logo {
+  width: 45px;  /* 🟢 ใหญ่ขึ้น (เดิม 32px) */
+  height: 45px; /* 🟢 ใหญ่ขึ้น */
+  font-weight: 900; 
+  font-size: 28px; /* 🟢 ตัว P ใหญ่สะใจ */
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  border-radius: 12px; 
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  background: #000000 !important; /* 🟢 CHANGE 1: พื้นหลังสีดำสนิท */
+  border: 3px solid #06b6d4 !important; /* 🟢 CHANGE 2: ขอบสีฟ้าเรืองแสง */
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.8) !important; /* 🟢 CHANGE 3: เพิ่มเงาเรืองแสงสีฟ้า */
+  color: #ffffff !important; /* 🟢 CHANGE 4: ตัว P สีขาว */
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); /* 🟢 CHANGE 5: เพิ่มเงาให้ตัว P ขาวเด่นขึ้น */
+  
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.brand-info h1 {
+  margin: 0; 
+  font-size: 15px; /* 🟢 ตัวหนังสือใหญ่ขึ้น */
+  font-weight: 800; 
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  /* ทำสีตัวหนังสือไล่เฉด */
+  background: linear-gradient(90deg, #ffffff, #c7d2fe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.2;
+}
+
+.brand-version {
+    background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 5px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.btn-icon { 
+  background: rgba(255,255,255,0.05); 
+  border: 1px solid rgba(255,255,255,0.1); 
+  color: #aaa; 
+  width: 40px; 
+  height: 40px; 
+  border-radius: 10px;
+  font-size: 20px; 
+  cursor: pointer; 
+  transition:0.2s; 
+  display: flex; align-items: center; justify-content: center;
+}
+.btn-icon:hover { 
+  background: rgba(255,255,255,0.1);
+  color: #fff; 
+  transform: rotate(90deg); 
+  border-color: #fff;
+}
+
+
+/* === TABS === */
+.nav-segment {
+  display: flex; padding: 16px 16px 0; gap: 10px;
+}
+.segment-btn {
+  flex: 1; background: var(--bg-card); border: 1px solid var(--border);
+  color: var(--text-dim); padding: 12px; border-radius: var(--radius);
+  font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.segment-btn:hover { border-color: #fff; color: #fff; }
+.segment-btn.active {
+  background: var(--bg-input); border-color: var(--primary); color: #fff;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+.segment-btn.active[data-tab="video"] { border-color: var(--video); }
+
+/* === BODY === */
+.app-body { padding: 16px 16px 80px; }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; animation: fadeUp 0.3s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* === SECTION === */
+.section-title {
+  font-size: 12px; font-weight: 700; color: #71717a; margin: 20px 0 10px;
+  text-transform: uppercase; letter-spacing: 1px;
+  border-bottom: 1px solid #333; padding-bottom: 5px; display: flex; align-items: center; gap: 5px;
+}
+
+/* === UPLOAD BAR === */
+.upload-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px 14px; cursor: pointer;
+  transition: 0.2s; margin-bottom: 10px;
+}
+.upload-bar:hover { border-color: #aaa; background: #27272a; }
+
+.upload-left { display: flex; align-items: center; gap: 12px; }
+.icon-box { font-size: 20px; }
+.upload-text { font-size: 14px; font-weight: 600; color: #eee; }
+.badge-count {
+  background: var(--primary); color: #fff; padding: 2px 8px;
+  border-radius: 6px; font-size: 12px; font-weight: 700;
+}
+.video-theme .badge-count { background: var(--video); }
+
+/* 🔥🔥 PREVIEW GRID (บังคับขนาดรูป) 🔥🔥 */
+.preview-strip {
+  display: flex; 
+  flex-wrap: wrap;        /* ให้รูปขึ้นบรรทัดใหม่ */
+  gap: 8px;               
+  padding-bottom: 10px;
+  width: 100%;
+}
+
+.preview-item {
+  position: relative;
+  width: 50px !important;  /* 🟢 ล็อกกว้าง 50px */
+  height: 50px !important; /* 🟢 ล็อกสูง 50px */
+  border-radius: 8px; 
+  border: 2px solid #333; 
+  overflow: hidden; 
+  background: #000;
+  flex-shrink: 0;          
+  transition: transform 0.2s;
+}
+.preview-item:hover { transform: scale(1.1); border-color: #fff; z-index: 10; }
+
+.preview-item img { 
+  width: 100%; height: 100%; 
+  object-fit: cover;       
+  display: block;
+}
+
+.preview-remove-btn {
+  position: absolute; inset: 0; background: rgba(0,0,0,0.6); color: #fff;
+  border: none; opacity: 0; cursor: pointer; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+}
+.preview-item:hover .preview-remove-btn { opacity: 1; }
+
+/* === INPUTS === */
+.input-group { margin-bottom: 14px; }
+.input-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.input-row label { font-size: 13px; color: #aaa; font-weight: 500; }
+
+.toggle-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #27272a; padding: 4px 10px; border-radius: 20px;
+  cursor: pointer; border: 1px solid #3f3f46; transition: 0.2s;
+}
+.toggle-pill input { display: none; }
+.toggle-pill span { font-size: 12px; color: #888; font-weight: 600; }
+.toggle-pill input:checked + span { color: #fff; }
+.toggle-pill input:checked { background: var(--primary); }
+.toggle-pill.checked { background: var(--primary); } 
+input:checked + span::before { content: '● '; color: #fff; margin-right: 4px; }
+
+input[type="text"], input[type="number"], select {
+  width: 100%; background: var(--bg-input); border: 1px solid var(--border);
+  color: #fff; padding: 10px; border-radius: var(--radius);
+  font-size: 14px; height: 42px; /* เพิ่มความสูงให้กดง่าย */
+}
+input:focus, select:focus { border-color: var(--primary); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Special Toggle */
+.special-box {
+  background: #1c1c1f; border: 1px solid #333; padding: 14px;
+  border-radius: var(--radius); display: flex; justify-content: space-between; align-items: center;
+  margin-top: 15px;
+}
+.switch { position: relative; width: 40px; height: 22px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; inset: 0; background-color: #3f3f46; border-radius: 20px; transition: .3s;
+}
+.slider:before {
+  content: ""; position: absolute; height: 18px; width: 18px;
+  left: 2px; bottom: 2px; background: white; border-radius: 50%; transition: .3s;
+}
+input:checked + .slider { background-color: var(--accent); }
+input:checked + .slider:before { transform: translateX(18px); }
+
+/* === ACTION BAR === */
+.action-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(15,15,18,0.95); border-top: 1px solid var(--border);
+  padding: 16px; display: flex; gap: 10px; z-index: 100;
+}
+.btn-primary {
+  flex: 1; background: var(--primary); color: #fff; border: none;
+  border-radius: var(--radius); height: 48px; font-weight: 700; font-size: 15px;
+  cursor: pointer; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+  transition: 0.2s; letter-spacing: 0.5px;
+  
+  /* 🔥 เพิ่มบรรทัดพวกนี้เข้าไปครับ 🔥 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-primary:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.btn-video { 
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%); /* ฟ้าไล่ไปม่วง */
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); 
+}
+.btn-video:hover {
+  filter: brightness(1.2);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   🔴 ปุ่ม STOP แบบใหม่ (แดง เด่น ชัด)
+   ========================================= */
+.btn-stop {
+  /* ลบ width เดิมออกเพื่อให้ยืดหดตามตัวหนังสือ */
+  min-width: 80px; 
+  background: #ef4444;       /* สีพื้นหลังแดง */
+  color: #ffffff;            /* ตัวหนังสือสีขาว */
+  border: 1px solid #dc2626; /* ขอบแดงเข้ม */
+  border-radius: var(--radius); 
+  cursor: pointer; 
+  font-weight: 800;          /* ตัวหนา */
+  font-size: 13px;
+  display: none;             /* ซ่อนไว้ก่อน (JS จะสั่งโชว์เมื่อกดรัน) */
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4); /* เงาสีแดง */
+}
+
+.btn-stop:hover {
+  background: #dc2626;       /* แดงเข้มขึ้นเมื่อเอาเมาส์ชี้ */
+  transform: translateY(-1px);
+}
+
+.btn-stop:active {
+  transform: scale(0.95);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 9999;
+  display: none; align-items: center; justify-content: center;
+}
+.modal-overlay.show { display: flex; }
+.modal-content {
+  background: #18181b; width: 320px; padding: 20px; border-radius: 12px;
+  border: 1px solid #333; box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+}
+.modal-header { display: flex; justify-content: space-between; margin-bottom: 15px; }
+.modal-header h3 { margin: 0; color: #fff; font-size: 16px; }
+
+/* Utilities */
+.hidden { display: none; }
+textarea { width: 100%; height: 70px; background: #000; color: #0f0; border: 1px solid #333; margin-top: 5px; font-family: monospace; font-size: 12px; }
+details { background: #111; padding: 12px; border-radius: 8px; margin-top: 15px; }
+summary { cursor: pointer; color: #888; font-size: 13px; }
+.log-box { height: 100px; overflow-y: auto; background: #000; padding: 8px; font-family: monospace; font-size: 11px; color: #666; border: 1px solid #222; margin-top: 5px; }
+
+/* =========================================
+   🔥 ACTIVE STATE: ทำให้ปุ่มสุ่มเป็นสีรุ้งเมื่อกด
+   ========================================= */
+
+/* เมื่อติ๊กถูก ให้เปลี่ยนพื้นหลังเป็น Gradient สีสดใส */
+.toggle-pill:has(input:checked) {
+  background: linear-gradient(135deg, #f472b6 0%, #9333ea 100%); /* ชมพู -> ม่วง */
+  border-color: transparent;
+  box-shadow: 0 2px 10px rgba(147, 51, 234, 0.5); /* เงาสีม่วงฟุ้งๆ */
+  transform: translateY(-1px);
+}
+
+/* เปลี่ยนสีตัวหนังสือเป็นสีขาวและหนาขึ้น */
+.toggle-pill:has(input:checked) span {
+  color: #ffffff !important;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* เพิ่มลูกเล่นจุดวงกลมหน้ารายการ */
+.toggle-pill:has(input:checked) span::before {
+  content: '✨ '; 
+  color: #fff;
+}
+
+/* =========================================
+   🔐 CLEAN/MINIMAL LOGIN UI
+   ========================================= */
+
+/* พื้นหลังทั้งหน้า: สีเทาอ่อน สะอาดตา */
+#login-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(243, 244, 246, 0.9) !important; /* เทาอ่อนจางๆ */
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+}
+
+/* กล่อง Login (Container) */
+.login-box {
+    background: #ffffff !important;
+    padding: 40px !important;
+    border-radius: 20px !important;
+    width: 380px !important;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08) !important; /* เงานุ่ม */
+    border: 1px solid #e5e7eb !important;
+    color: #374151 !important;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ชื่อโปรแกรม (H1) - ที่เราจะสร้างด้วย JS */
+h1.program-title {
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    color: #1f2937 !important;
+    margin-bottom: 20px !important;
+    margin-top: 0 !important;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+
+h1.program-title span {
+    display: block;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #6366f1 !important; /* สีม่วง Primary */
+    margin-top: 4px;
+    letter-spacing: 1px;
+}
+
+/* หัวข้อรอง */
+.login-box h2 {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: #4b5563 !important;
+    margin-bottom: 5px;
+}
+
+.login-box p {
+    font-size: 13px !important;
+    color: #9ca3af !important;
+    margin-bottom: 20px;
+}
+
+/* ช่องกรอก Input */
+.login-box input#license-key {
+    width: 100% !important;
+    padding: 12px 16px !important;
+    margin-bottom: 15px !important;
+    background-color: #f9fafb !important;
+    border: 2px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    color: #1f2937 !important;
+    font-size: 16px !important;
+    text-align: center;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.login-box input#license-key:focus {
+    border-color: #6366f1 !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1) !important;
+}
+
+/* ปุ่มกด */
+.login-box button#btn-login {
+    width: 100% !important;
+    padding: 12px !important;
+    background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3) !important;
+}
+
+.login-box button#btn-login:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.device-ref {
+    margin-top: 25px !important;
+    font-size: 11px !important;
+    color: #9ca3af !important;
+    background: #f3f4f6;
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* =========================================
+   🔘 CONFIG BUTTONS (แทน Dropdown)
+   ========================================= */
+.style-grid button.config-option {
+    background: #27272a;
+    border: 1px solid #3f3f46;
+    color: #a1a1aa;
+    padding: 10px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    font-family: inherit;
+}
+
+.style-grid button.config-option:hover {
+    background: #3f3f46;
+    color: #fff;
+}
+
+.style-grid button.config-option.active {
+    background: var(--primary); /* สีม่วงสำหรับโหมดภาพ */
+    color: #fff;
+    border-color: #818cf8;
+    box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3);
+    font-weight: 600;
+}
+
+/* ทำให้ปุ่มในโหมดวิดีโอเป็นสีแดงอมชมพูเวลา Active */
+#video-style-group button.config-option.active,
+#video-voice-group button.config-option.active {
+    background: var(--video); 
+    border-color: #fb7185;
+    box-shadow: 0 2px 10px rgba(244, 63, 94, 0.3);
+}
+
+/* =========================================
+   🔘 สไตล์ Select (Dropdown) ขอบฟ้าสไตล์ PRO
+   ========================================= */
+select {
+    border: 1px solid #06b6d4 !important; /* ขอบสีฟ้า */
+    box-shadow: 0 0 8px rgba(6, 182, 212, 0.2); /* เงาเรืองแสงสีฟ้าบางๆ */
+    transition: all 0.2s ease;
+}
+
+select:focus {
+    border-color: #06b6d4 !important;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.6) !important; /* เรืองแสงสว่างขึ้นเมื่อคลิก */
+    outline: none;
+}
+
+/* ปรับสีลูกศรชี้ลงใน Select (ถ้าต้องการให้คลีนขึ้น) */
+select {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    -webkit-appearance: none; /* ซ่อนลูกศรแบบเดิมของเบราว์เซอร์ */
+    appearance: none;
+    padding-right: 40px; /* เว้นที่ให้ลูกศรใหม่ */
+}
+
+/* =========================================
+   🟢 EXPIRE BADGE (ป้ายวันหมดอายุ สไตล์ PRO)
+   ========================================= */
+.expire-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+}
+
+/* สีทอง สำหรับคีย์ถาวร (Lifetime) */
+.expire-badge.lifetime {
+    background: rgba(234, 179, 8, 0.15); 
+    color: #fbbf24;
+    border-color: rgba(234, 179, 8, 0.4);
+    box-shadow: 0 0 10px rgba(234, 179, 8, 0.3);
+}
+
+/* สีเขียว สำหรับคีย์ที่ยังเหลือวันเยอะ */
+.expire-badge.safe {
+    background: rgba(34, 197, 94, 0.15); 
+    color: #4ade80;
+    border-color: rgba(34, 197, 94, 0.3);
+}
+
+/* สีส้ม สำหรับใกล้หมดอายุ (< 3 วัน) */
+.expire-badge.warning {
+    background: rgba(249, 115, 22, 0.15);
+    color: #fb923c;
+    border-color: rgba(249, 115, 22, 0.3);
+}
+
+/* สีแดง สำหรับคีย์หมดอายุ */
+.expire-badge.danger {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* =========================================
+   แจ้งเตือน POPUP (TOAST NOTIFICATION)
+   ========================================= */
+.toast {
+    position: fixed;
+    bottom: -100px;
+    right: 20px;
+    background: #18181b;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border-left: 4px solid #6366f1;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 99999;
+    transition: bottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.toast.show {
+    bottom: 20px;
+}
+.toast.success { border-left-color: #22c55e; }
+.toast.error { border-left-color: #ef4444; }
+.toast.warning { border-left-color: #f59e0b; }
+
+
+/* ชื่อโปรแกรม (H1) */
+h1.program-title {
+    font-size: 26px !important; /* ขยายชื่อโปรแกรมหลักให้ใหญ่ขึ้น */
+    font-weight: 900 !important;
+    color: #1f2937 !important;
+    margin-bottom: 20px !important;
+    margin-top: 0 !important;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+/* ชื่อรุ่น BASIC (ทำสีไล่เฉดให้พรีเมียม แต่ต่างจาก PRO) */
+h1.program-title span.highlight-basic {
+    display: block;
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6); /* ไล่สีฟ้า-ม่วง */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-top: 5px;
+    letter-spacing: 1.5px;
+    text-shadow: 0 4px 10px rgba(139, 92, 246, 0.15);
+}
+
+/* ป้ายเลขเวอร์ชันเด่นๆ ตรงหน้า Login */
+.login-version-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #14b8a6 0%, #0891b2 100%); /* ไล่สีเขียวอมฟ้า Teal-Cyan ให้ดูเป็นรุ่น Basic Stable */
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    padding: 4px 12px;
+    border-radius: 8px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 12px rgba(8, 145, 178, 0.4);
+    margin-top: 12px;
+    text-transform: uppercase;
+}
